@@ -1,5 +1,31 @@
 import "./styles/Career.css";
 
+const avmResponsibilities = [
+  "Client relationship management",
+  "Raising funds for events and collaboration",
+  "Managed purchase and sales accounts",
+];
+
+const sgCorporateResponsibilities = [
+  "Supported sales and business development for corporate mobility solutions",
+  "Executed digital marketing campaigns to drive lead generation",
+  "Collaborated with cross-functional teams to meet sales targets",
+  "Conducted market research and client outreach to support growth initiatives",
+];
+
+const digitalMarketingResponsibilities = [
+  "Social Media Management",
+  "Content Strategy & Planning",
+  "Content Creation & Publishing",
+  "Audience Engagement & Community Management",
+  "Online Reputation Management (ORM)",
+  "Review Monitoring & Response Handling",
+  "Search Engine Optimization (SEO)",
+  "Performance Tracking & Analytics",
+  "Campaign Management",
+  "Cross-functional Coordination",
+];
+
 const Career = () => {
   return (
     <div className="career-section section-container">
@@ -15,44 +41,53 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Business Development Executive &amp; Jr. Account Manager</h4>
+                <h5>AVM &amp; Associate</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>2023</h3>
             </div>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
-            </p>
+            <div className="career-role-body">
+              <p className="career-responsibilities-label">Job responsibilities</p>
+              <ul className="career-responsibilities">
+                {avmResponsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Sales and Business Development Intern</h4>
+                <h5>S G Corporate Mobility Pvt. Ltd.</h5>
               </div>
-              <h3>20XX</h3>
+              <h3>2024</h3>
             </div>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
-            </p>
+            <div className="career-role-body">
+              <p className="career-responsibilities-label">Job responsibilities</p>
+              <ul className="career-responsibilities">
+                {sgCorporateResponsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Position In Company</h4>
-                <h5>Company Name</h5>
+                <h4>Digital Marketing Executive</h4>
+                <h5>Sqayre Yard</h5>
               </div>
               <h3>NOW</h3>
             </div>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim
-              labore sit non ipsum temporibus quidem, deserunt eaque officiis
-              mollitia ratione suscipit repellat.
-            </p>
+            <div className="career-role-body">
+              <p className="career-responsibilities-label">Job responsibilities</p>
+              <ul className="career-responsibilities">
+                {digitalMarketingResponsibilities.map((heading) => (
+                  <li key={heading}>{heading}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

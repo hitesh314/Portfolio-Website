@@ -1,0 +1,470 @@
+.techstack-static.techstack {
+  height: auto;
+  min-height: unset;
+  margin-top: 50px;
+  margin-bottom: 80px;
+  padding-bottom: 40px;
+  position: relative;
+}
+
+.techstack-static h2 {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  text-align: center;
+  padding: 100px 24px 0;
+  margin: 0;
+  font-size: clamp(28px, 5vw, 56px);
+  line-height: 1.1;
+  font-weight: 400;
+  text-transform: uppercase;
+  box-sizing: border-box;
+}
+
+.techstack-static .techstack-amp {
+  color: var(--accentColor);
+  font-style: italic;
+}
+
+.techstack-grid {
+  margin: auto;
+  padding-top: 48px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.techstack-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 32px;
+  width: 100%;
+}
+
+.techstack-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin: 0;
+  padding: 28px 24px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.techstack-card:hover {
+  border-color: rgba(196, 129, 255, 0.45);
+  background: rgba(127, 64, 255, 0.06);
+  box-shadow: 0 0 40px rgba(127, 64, 255, 0.08);
+}
+
+.techstack-card:focus-visible {
+  outline: 1px solid var(--accentColor);
+  outline-offset: 3px;
+}
+
+.techstack-card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 14px;
+}
+
+.techstack-card-teaser {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 200;
+  letter-spacing: 0.45px;
+  margin: 0 0 18px;
+  flex: 1;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.techstack-card-cta {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  border-bottom: 1px solid rgba(196, 129, 255, 0.45);
+  padding-bottom: 2px;
+}
+
+.techstack-block h3 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 20px;
+}
+
+.techstack-leadership {
+  max-width: 100%;
+}
+
+.techstack-block-full {
+  width: 100%;
+}
+
+.techstack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.techstack-list li {
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 200;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+  padding-left: 0;
+}
+
+.techstack-list li strong {
+  font-weight: 500;
+}
+
+.techstack-dates {
+  display: block;
+  font-size: 13px;
+  opacity: 0.65;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+.techstack-list-compact li {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.techstack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.techstack-tag {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.4px;
+  border-radius: 2px;
+}
+
+/* Modal overlay — portaled to document.body so ScrollSmoother transforms don’t break position:fixed */
+.techstack-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 0, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: techstack-overlay-in 0.22s ease-out;
+}
+
+@keyframes techstack-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.techstack-overlay-panel {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: min(86vh, 720px);
+  overflow-y: auto;
+  padding: 36px 32px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(194, 164, 255, 0.35) transparent;
+  box-sizing: border-box;
+  background: var(--backgroundColor);
+  color: #eae5ec;
+  border: 1px solid rgba(196, 129, 255, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  animation: techstack-panel-in 0.25s ease-out;
+}
+
+.techstack-overlay-body {
+  color: #eae5ec;
+}
+
+.techstack-overlay-panel .techstack-tag {
+  color: #eae5ec;
+}
+
+/* —— Overlay: Education (numbered cards) —— */
+.techstack-list--education {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.techstack-edu-item {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  margin: 0 !important;
+  padding: 16px 18px;
+  list-style: none;
+  background: linear-gradient(
+    135deg,
+    rgba(127, 64, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  border-left: 3px solid var(--accentColor);
+}
+
+.techstack-edu-index {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(194, 164, 255, 0.55);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.techstack-edu-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.techstack-edu-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 6px;
+}
+
+.techstack-edu-degree {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f5f0fa;
+}
+
+.techstack-edu-item .techstack-edu-dates {
+  display: inline;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(194, 164, 255, 0.95);
+  padding: 4px 10px;
+  background: rgba(127, 64, 255, 0.18);
+  border-radius: 999px;
+  margin: 0;
+  opacity: 1;
+}
+
+.techstack-edu-place {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: rgba(234, 229, 236, 0.82);
+}
+
+/* —— Overlay: Certifications —— */
+.techstack-list--certs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.techstack-cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 !important;
+  padding: 14px 4px 14px 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.techstack-cert-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.techstack-cert-bullet {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accentColor), #7f40ff);
+  box-shadow: 0 0 10px rgba(194, 164, 255, 0.45);
+}
+
+.techstack-cert-text {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(234, 229, 236, 0.92);
+}
+
+/* —— Overlay: Skills pills —— */
+.techstack-tags--overlay {
+  gap: 12px 10px;
+}
+
+.techstack-overlay-panel .techstack-tag--pill {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 164, 255, 0.35);
+  background: rgba(127, 64, 255, 0.12);
+  color: #f0e8ff;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.techstack-overlay-panel .techstack-tag--pill:hover {
+  border-color: rgba(194, 164, 255, 0.55);
+  background: rgba(127, 64, 255, 0.2);
+}
+
+/* —— Page: Leadership list —— */
+.techstack-list--leadership {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.techstack-lead-item {
+  margin: 0 !important;
+  padding: 18px 20px;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  border-left: 3px solid rgba(194, 164, 255, 0.5);
+}
+
+.techstack-lead-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: #f0e8ff;
+  margin-bottom: 8px;
+}
+
+.techstack-lead-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: rgba(234, 229, 236, 0.78);
+}
+
+@keyframes techstack-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.techstack-overlay-title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 24px;
+  padding-right: 36px;
+}
+
+.techstack-overlay-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.techstack-overlay-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.techstack-overlay-close:focus-visible {
+  outline: 1px solid var(--accentColor);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 900px) {
+  .techstack-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .techstack-grid {
+    padding-top: 32px;
+    gap: 40px;
+  }
+
+  .techstack-static h2 {
+    padding-top: 72px;
+    font-size: 28px;
+  }
+
+  .techstack-overlay-panel {
+    padding: 28px 20px 24px;
+    max-height: min(88vh, 100%);
+  }
+
+  .techstack-edu-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .techstack-edu-item .techstack-edu-dates {
+    align-self: flex-start;
+  }
+}

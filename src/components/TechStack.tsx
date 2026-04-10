@@ -1,212 +1,237 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
-import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import "./styles/TechStack.css";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+const educationFull = [
+  {
+    title: "PGDM",
+    place: "Institute of Marketing and Management",
+    dates: "08/2023 – 05/2025",
+  },
+  {
+    title: "Bachelor of Commerce",
+    place: "School of Open Learning, Delhi University",
+    dates: "08/2019 – 07/2022",
+  },
+  {
+    title: "CA-CPT",
+    place: "Institute of Chartered Accountants of India",
+    dates: "04/2017 – 06/2017",
+  },
+  {
+    title: "Senior Secondary Education",
+    place: "Haryana Board of School Education",
+    dates: "04/2016 – 03/2017",
+  },
+  {
+    title: "Secondary Education",
+    place: "Haryana Board of School Education",
+    dates: "04/2014 – 03/2015",
+  },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+const skillTags = [
+  "Event coordination & management",
+  "Leadership & project management",
+  "Canva",
+  "MS Office (Excel, PowerPoint, Word, Office 365)",
+  "Digital marketing",
+  "Analysis",
+];
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
+const certificationsFull = [
+  "Business Analytics with Excel (Elementary to Advanced)",
+  "Fundamentals of Digital Marketing — Google Digital Garage",
+  "AI-Powered Performance Ads Certification",
+  "Meta Ads Certification",
+  "Google Ads Measurement Certification",
+  "Google Ads Apps Certification",
+  "Google Ads Display Certification",
+  "Orientation Course — IT & Soft Skills (ICAI)",
+  "100 Hours of IT Training — ICAI",
+  "Awarded Best Promotion Leader — ICAI Chandigarh",
+  "Certificate for Organizing Conclave — IT Club, IMM",
+];
 
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
-
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
-
-  return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
+type ModalId = "education" | "certifications" | "skills";
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
+  const [modal, setModal] = useState<ModalId | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
+    if (!modal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModal(null);
     };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
     };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
-  }, []);
+  }, [modal]);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack techstack-static" id="skills">
+      <h2>
+        Education, skills <span className="techstack-amp">&amp;</span> certifications
+      </h2>
+      <div className="techstack-grid section-container">
+        <div className="techstack-cards">
+          <button
+            type="button"
+            className="techstack-card"
+            onClick={() => setModal("education")}
+          >
+            <h3>Education</h3>
+            <p className="techstack-card-teaser">
+              PGDM · B.Com · CA-CPT &amp; school qualifications — full timeline and
+              dates in the overlay.
+            </p>
+            <span className="techstack-card-cta">View details</span>
+          </button>
+          <button
+            type="button"
+            className="techstack-card"
+            onClick={() => setModal("certifications")}
+          >
+            <h3>Certifications</h3>
+            <p className="techstack-card-teaser">
+              Google &amp; Meta ads, analytics, ICAI &amp; IMM — full list in the
+              overlay.
+            </p>
+            <span className="techstack-card-cta">View details</span>
+          </button>
+          <button
+            type="button"
+            className="techstack-card"
+            onClick={() => setModal("skills")}
+          >
+            <h3>Core skills</h3>
+            <p className="techstack-card-teaser">
+              Marketing, tools &amp; analysis — all skill tags in the overlay.
+            </p>
+            <span className="techstack-card-cta">View details</span>
+          </button>
+        </div>
+        <section className="techstack-block techstack-block-full techstack-leadership">
+          <h3>Leadership &amp; interests</h3>
+          <ul className="techstack-list techstack-list--leadership">
+            <li className="techstack-lead-item">
+              <span className="techstack-lead-title">
+                Coordination Member — WASME (World SME Day)
+              </span>
+              <p className="techstack-lead-desc">
+                Promoted regional SME growth and supported educational activities.
+              </p>
+            </li>
+            <li className="techstack-lead-item">
+              <span className="techstack-lead-title">
+                NGO Member — Odisha Development Management Program
+              </span>
+              <p className="techstack-lead-desc">
+                Participated in local welfare initiatives for community development.
+              </p>
+            </li>
+            <li className="techstack-lead-item">
+              <span className="techstack-lead-title">Placement Cell Member — IMM</span>
+              <p className="techstack-lead-desc">
+                Assisted in organizing placement activities and supporting fellow
+                students.
+              </p>
+            </li>
+          </ul>
+        </section>
+      </div>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
-          ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+      {modal &&
+        createPortal(
+          <div
+            className="techstack-overlay"
+            role="presentation"
+            onClick={() => setModal(null)}
+          >
+            <div
+              className="techstack-overlay-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="techstack-overlay-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="techstack-overlay-close"
+                onClick={() => setModal(null)}
+                aria-label="Close"
+              >
+                ×
+              </button>
+              {modal === "education" && (
+                <>
+                  <h4
+                    id="techstack-overlay-title"
+                    className="techstack-overlay-title"
+                  >
+                    Education
+                  </h4>
+                  <ul className="techstack-list techstack-overlay-body techstack-list--education">
+                    {educationFull.map((row, index) => (
+                      <li key={row.title + row.dates} className="techstack-edu-item">
+                        <span className="techstack-edu-index" aria-hidden="true">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <div className="techstack-edu-content">
+                          <div className="techstack-edu-row">
+                            <span className="techstack-edu-degree">{row.title}</span>
+                            <span className="techstack-edu-dates">{row.dates}</span>
+                          </div>
+                          <p className="techstack-edu-place">{row.place}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {modal === "certifications" && (
+                <>
+                  <h4
+                    id="techstack-overlay-title"
+                    className="techstack-overlay-title"
+                  >
+                    Certifications
+                  </h4>
+                  <ul className="techstack-list techstack-overlay-body techstack-list--certs">
+                    {certificationsFull.map((line) => (
+                      <li key={line} className="techstack-cert-item">
+                        <span className="techstack-cert-bullet" aria-hidden="true" />
+                        <span className="techstack-cert-text">{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {modal === "skills" && (
+                <>
+                  <h4
+                    id="techstack-overlay-title"
+                    className="techstack-overlay-title"
+                  >
+                    Core skills
+                  </h4>
+                  <div className="techstack-tags techstack-overlay-body techstack-tags--overlay">
+                    {skillTags.map((skill) => (
+                      <span className="techstack-tag techstack-tag--pill" key={skill}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
