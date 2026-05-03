@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
@@ -9,28 +9,32 @@ const Loading = ({ percent }: { percent: number }) => {
   const [loaded, setLoaded] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
-
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
+  const hasTriggered = useRef(false);
 
   useEffect(() => {
+    if (percent < 100 || hasTriggered.current) return;
+    hasTriggered.current = true;
+
+    const t1 = setTimeout(() => {
+      setLoaded(true);
+      const t2 = setTimeout(() => setIsLoaded(true), 1000);
+      return () => clearTimeout(t2);
+    }, 600);
+    return () => clearTimeout(t1);
+  }, [percent]);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    let cancelled = false;
     import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
-      }
+      if (cancelled) return;
+      setClicked(true);
+      setTimeout(() => {
+        if (module.initialFX) module.initialFX();
+        setIsLoading(false);
+      }, 900);
     });
+    return () => { cancelled = true; };
   }, [isLoaded]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
@@ -46,7 +50,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          Ashu
+          Ashish
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">

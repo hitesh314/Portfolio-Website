@@ -32,10 +32,19 @@ const Contact = () => {
             >
               LinkedIn <MdArrowOutward />
             </a>
+            <a
+              href="https://www.instagram.com/ashishpotlia/"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              Instagram <MdArrowOutward />
+            </a>
           </div>
           <div className="contact-box">
             <h2>
-              Portfolio <br /> of <span>Ashu</span>
+              Portfolio <br /> of <span>Ashish</span>
             </h2>
             <h5>
               <MdCopyright /> 2026

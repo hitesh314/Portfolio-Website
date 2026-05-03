@@ -13,24 +13,24 @@ const projects = [
     category: "Presentation · comparative analysis",
     tools:
       "Research and slide deck comparing Rajasthan and Assam across key themes; structured narrative and visuals for clear delivery.",
-    image: "/images/projects/project-presentation.jpg",
-    alt: "Team reviewing a slide presentation — Rajasthan vs Assam deck",
+    image: "/projects/assam vs rajasthan.jpeg",
+    alt: "Slide presentation — Rajasthan vs Assam comparative deck",
   },
   {
     title: "S G Corporate — report & assignment",
     category: "Corporate mobility · internship deliverables",
     tools:
       "Report and coursework aligned with S G Corporate Mobility; analysis and documentation supporting business and mobility themes.",
-    image: "/images/projects/project-corporate-report.jpg",
-    alt: "Laptop and documents on a desk — corporate report and assignment work",
+    image: "/projects/LML Dealership.jpeg",
+    alt: "Corporate report and assignment deliverables",
   },
   {
     title: "Patanjali — report & work",
     category: "Market project · 02/2024 – 03/2024",
     tools:
       "Patanjali Foods market assessment: availability, visibility at premium outlets, competitor benchmarking, and actionable insights.",
-    image: "/images/projects/project-retail-market.jpg",
-    alt: "Retail shelves with packaged goods — market visibility and assessment work",
+    image: "/projects/patanjali work.jpeg",
+    alt: "Patanjali market visibility and assessment work",
   },
 ];
 
@@ -55,6 +55,8 @@ const Work = () => {
   }, []);
 
   useGSAP(() => {
+    if (window.innerWidth <= 900) return;
+
     const tween = gsap.to(".work-flex", {
       x: () => -computeWorkScrollWidth(),
       ease: "none",
