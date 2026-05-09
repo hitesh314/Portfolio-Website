@@ -76,7 +76,7 @@ const Career = () => {
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Digital Marketing Executive</h4>
-                <h5>Sqayre Yard</h5>
+                <h5>Square Yards</h5>
               </div>
               <h3>NOW</h3>
             </div>

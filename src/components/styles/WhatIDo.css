@@ -414,6 +414,7 @@
 @media only screen and (max-width: 900px) {
   .whatIDO {
     flex-direction: column;
+    padding-bottom: clamp(56px, 12vw, 96px);
   }
   .what-box h2 {
     margin: 50px 0;

@@ -1,11 +1,10 @@
-import { FaLinkedinIn, FaInstagram } from "react-icons/fa6";
+import { FaLinkedinIn } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/ashish-potlia/";
-const INSTAGRAM_URL = "https://www.instagram.com/ashishpotlia/";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -67,11 +66,6 @@ const SocialIcons = () => {
         <span>
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
             <FaLinkedinIn />
-          </a>
-        </span>
-        <span>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">
-            <FaInstagram />
           </a>
         </span>
       </div>

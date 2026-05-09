@@ -15,6 +15,7 @@ const projects = [
       "Research and slide deck comparing Rajasthan and Assam across key themes; structured narrative and visuals for clear delivery.",
     image: "/projects/assam vs rajasthan.jpeg",
     alt: "Slide presentation — Rajasthan vs Assam comparative deck",
+    link: "https://docs.google.com/document/d/12fqsi2w-iEU75-kmx2y7jZL1tXIFqSule2VlDWpedyU/edit?tab=t.0#heading=h.kthr0chaa0bq",
   },
   {
     title: "S G Corporate — report & assignment",
@@ -23,6 +24,7 @@ const projects = [
       "Report and coursework aligned with S G Corporate Mobility; analysis and documentation supporting business and mobility themes.",
     image: "/projects/LML Dealership.jpeg",
     alt: "Corporate report and assignment deliverables",
+    link: "https://docs.google.com/document/d/12ui1yQ8cux7CQsH1ESWakYegWcnKZPh0Z4V2SXTMbkc/edit?usp=drivesdk",
   },
   {
     title: "Patanjali — report & work",
@@ -31,6 +33,7 @@ const projects = [
       "Patanjali Foods market assessment: availability, visibility at premium outlets, competitor benchmarking, and actionable insights.",
     image: "/projects/patanjali work.jpeg",
     alt: "Patanjali market visibility and assessment work",
+    link: "https://docs.google.com/document/d/14C9biLOt2O8byG3BeEoR7P5n_pZK6-119-hoNG6hYqY/edit?tab=t.0",
   },
 ];
 
@@ -101,7 +104,7 @@ const Work = () => {
                 <h4>Scope &amp; outcomes</h4>
                 <p>{project.tools}</p>
               </div>
-              <WorkImage image={project.image} alt={project.alt} />
+              <WorkImage image={project.image} alt={project.alt} link={project.link} />
             </div>
           ))}
         </div>

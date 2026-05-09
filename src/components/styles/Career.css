@@ -215,9 +215,9 @@
 }
 @media only screen and (max-width: 1025px) {
   .career-section {
-    padding: 70px 0px;
-    padding-top: 220px;
-    margin-top: -200px;
+    padding: 70px 0;
+    padding-top: clamp(48px, 8vw, 88px);
+    margin-top: 0;
     margin-bottom: 0;
   }
 }
@@ -263,9 +263,8 @@
     padding-left: 5%;
   }
   .career-section {
-    padding-top: 90px;
-    margin-top: -70px;
-
+    padding-top: clamp(36px, 10vw, 64px);
+    margin-top: 0;
     align-items: start;
     place-items: inherit;
     justify-content: left;

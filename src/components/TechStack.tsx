@@ -1,5 +1,8 @@
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { smoother } from "./Navbar";
 import "./styles/TechStack.css";
 
 const educationFull = [
@@ -60,15 +63,20 @@ const TechStack = () => {
 
   useEffect(() => {
     if (!modal) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // ScrollSmoother owns vertical scroll on #smooth-wrapper; toggling body overflow
+    // fights initialFX (overflowY) and breaks scroll after close. Pause + refresh instead.
+    smoother?.paused(true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setModal(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKey);
+      smoother?.paused(false);
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        ScrollSmoother.refresh(true);
+      });
     };
   }, [modal]);
 
